@@ -1,0 +1,80 @@
+<html>
+    <style>
+    </style>
+    <body>
+       <h1> Score:<span id="score">0</span><span>/</span><span id="wickets">0</span></h1>
+       <h5>Score Line:<span id="print"></span></h5>
+        <button  id="dotbtn"onclick="dot('.')">DOT</button>
+        <button id="singbtn" onclick="single(1)">1</button>
+        <button id="dubbtn"onclick="double(2)">2</button>
+        <button id="trpbtn" onclick="triple(3)">3</button>
+        <button id="frbtn"onclick="four(4)">4</button>
+        <button id="fvbtn" onclick="five(5)">5</button>
+        <button id="sixbtn" onclick="sixer(6)">6</button>
+        <button id="wtbtn"onclick="wicket('W')">W</button>
+        <button id="wdbtn" onclick="wide('1wd')">Wide</button>
+        <button id="nbbtn"onclick="noball('1nb')">noball</button>
+
+    </body>
+    <script>
+       let score=0;
+        let wickets=0;
+        let count=0;
+        function dot(a){
+            document.getElementById("print").innerHTML+=a;
+
+        }
+        function single(a){
+            score+=a;
+            display(a);
+
+        }
+        function double(a){
+             score+=a;
+           display(a);
+        }
+        function triple(a){
+             score+=a;
+            display(a);
+        }
+        function four(a){
+             score+=a;
+            display(a);
+        }
+        function five(a){
+            score+=a;
+            display(a);
+        }
+        function sixer(a){
+            score+=a;
+           display(a);
+        }
+        function wicket(a){
+            wickets+=1;
+            display(a);
+            document.getElementById("wickets").innerHTML=wickets
+        }
+        function wide(a){
+             score+=1;
+            display(a);
+        }
+        function noball(a){
+             score+=1;
+            display(a);
+        }
+        function display(a){
+            document.getElementById("print").innerHTML+=a;
+             document.getElementById("score").innerHTML=score;
+             let inc=[".",1,2,3,4,5,6,"W"]
+             if(inc.includes(a)){
+                count++;
+             
+            if(count==6){document.getElementById("print").innerHTML+="|"
+                count=0
+            }
+        }
+        }
+
+
+    </script>
+</html>
